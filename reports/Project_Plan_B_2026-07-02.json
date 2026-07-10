@@ -1,0 +1,134 @@
+{
+  "project_name": "Project Plan B",
+  "source_file": "Project Plan B.xlsx",
+  "as_of": "2026-07-02",
+  "rag": "AMBER",
+  "risk_score": 0.5,
+  "confidence": "high",
+  "coverage": 0.85,
+  "reported_status": "Red",
+  "overrides_applied": [],
+  "factors": {
+    "schedule_slippage": {
+      "score": 1,
+      "label": "AMBER",
+      "available": true,
+      "weight": 0.3,
+      "metric": 0.10683760683760683,
+      "evidence": "25 of 234 active tasks (11%) are past their finish date as of 02 Jul 2026. 1 tasks carry negative baseline variance.",
+      "facts": {
+        "overdue": 25,
+        "active": 234,
+        "overdue_ratio": 0.107
+      }
+    },
+    "progress_vs_plan": {
+      "score": 1,
+      "label": "AMBER",
+      "available": true,
+      "weight": 0.25,
+      "metric": 0.14750000000000002,
+      "evidence": "Timeline is 59% elapsed but work is 44% complete \u2014 15% behind plan.",
+      "facts": {
+        "elapsed": 0.588,
+        "actual": 0.44,
+        "delta": 0.148
+      }
+    },
+    "milestone_health": {
+      "score": 1,
+      "label": "AMBER",
+      "available": true,
+      "weight": 0.2,
+      "metric": 1.0,
+      "evidence": "1 of 50 key milestones (critical-path tasks (no milestone column)) are overdue and incomplete.",
+      "facts": {
+        "overdue_milestones": 1,
+        "total_milestones": 50,
+        "basis": "critical-path tasks (no milestone column)"
+      }
+    },
+    "blockers": {
+      "score": null,
+      "label": "N/A",
+      "available": false,
+      "weight": 0.15,
+      "metric": null,
+      "evidence": "No On-Hold/At-Risk data recorded in this plan; blocker risk is unknown (excluded from score).",
+      "facts": {}
+    },
+    "critical_path": {
+      "score": 1,
+      "label": "AMBER",
+      "available": true,
+      "weight": 0.1,
+      "metric": 1.0,
+      "evidence": "1 critical-path task(s) are overdue or have negative float.",
+      "facts": {
+        "critical_at_risk": 1,
+        "total_critical": 50
+      }
+    }
+  },
+  "narrative": {
+    "reasoning": "Project Plan B is currently in an AMBER status due to schedule slippage, with 11% of active tasks past their finish date and one critical-path task overdue. The progress vs. plan also shows a 15% shortfall, while one key milestone remains incomplete. Although the reported schedule health indicates a more severe red status, our holistic assessment aligns at AMBER. To address this, we need to prioritize corrective actions on the critical tasks and ensure all milestones are met by their deadlines.",
+    "sentiment": "unknown",
+    "blockers": [],
+    "llm_used": true,
+    "llm_model": "qwen2.5:7b"
+  },
+  "data_quality": {
+    "columns_found": [
+      "at_risk",
+      "baseline_finish",
+      "baseline_start",
+      "comments",
+      "critical",
+      "end_date",
+      "not_applicable",
+      "on_hold",
+      "owner",
+      "pct_complete",
+      "phase_milestone",
+      "priority",
+      "start_date",
+      "status",
+      "status_comment",
+      "task_name",
+      "total_float",
+      "variance"
+    ],
+    "columns_missing": [
+      "level"
+    ],
+    "column_fill": {
+      "pct_complete": {
+        "filled": 383,
+        "total": 383
+      },
+      "start_date": {
+        "filled": 383,
+        "total": 383
+      },
+      "end_date": {
+        "filled": 383,
+        "total": 383
+      },
+      "baseline_finish": {
+        "filled": 1,
+        "total": 383
+      },
+      "variance_days": {
+        "filled": 1,
+        "total": 383
+      },
+      "phase_milestone": {
+        "filled": 0,
+        "total": 383
+      }
+    },
+    "n_tasks": 383,
+    "n_comments": 0
+  },
+  "generated_at": "2026-07-10T19:40:50"
+}

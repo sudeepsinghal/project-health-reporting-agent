@@ -1,0 +1,142 @@
+{
+  "project_name": "S2P Project",
+  "source_file": "S2P Project.xlsx",
+  "as_of": "2026-07-02",
+  "rag": "AMBER",
+  "risk_score": 0.5,
+  "confidence": "high",
+  "coverage": 1.0,
+  "reported_status": "Green",
+  "overrides_applied": [],
+  "factors": {
+    "schedule_slippage": {
+      "score": 1,
+      "label": "AMBER",
+      "available": true,
+      "weight": 0.3,
+      "metric": 0.08558558558558559,
+      "evidence": "19 of 222 active tasks (9%) are past their finish date as of 02 Jul 2026. 51 tasks carry negative baseline variance.",
+      "facts": {
+        "overdue": 19,
+        "active": 222,
+        "overdue_ratio": 0.086
+      }
+    },
+    "progress_vs_plan": {
+      "score": 0,
+      "label": "GREEN",
+      "available": true,
+      "weight": 0.25,
+      "metric": -0.14051771117166212,
+      "evidence": "Timeline is 57% elapsed but work is 71% complete \u2014 14% ahead of plan.",
+      "facts": {
+        "elapsed": 0.569,
+        "actual": 0.71,
+        "delta": -0.141
+      }
+    },
+    "milestone_health": {
+      "score": 2,
+      "label": "RED",
+      "available": true,
+      "weight": 0.2,
+      "metric": 2.0,
+      "evidence": "2 of 10 key milestones (phase/milestone rows) are overdue and incomplete.",
+      "facts": {
+        "overdue_milestones": 2,
+        "total_milestones": 10,
+        "basis": "phase/milestone rows"
+      }
+    },
+    "blockers": {
+      "score": 2,
+      "label": "RED",
+      "available": true,
+      "weight": 0.15,
+      "metric": 3.0,
+      "evidence": "3 active task(s) flagged On-Hold or At-Risk.",
+      "facts": {
+        "blocked_tasks": 3,
+        "flags_present": true
+      }
+    },
+    "critical_path": {
+      "score": 0,
+      "label": "GREEN",
+      "available": true,
+      "weight": 0.1,
+      "metric": 0.0,
+      "evidence": "0 critical-path task(s) are overdue or have negative float.",
+      "facts": {
+        "critical_at_risk": 0,
+        "total_critical": 15
+      }
+    }
+  },
+  "narrative": {
+    "reasoning": "The S2P Project is currently in an AMBER status due to several key factors: 9% of active tasks are past their finish date, and 2 out of 10 key milestones are overdue. Additionally, there are 3 active tasks flagged as On-Hold or At-Risk. While the progress vs. plan is ahead of schedule (71% complete compared to 57% elapsed), the milestone health and blockers indicate significant issues that need addressing. The reported schedule health remains GREEN, which differs from our holistic AMBER status.\n\nThe most critical action is to address the overdue milestones and resolve the On-Hold tasks to prevent further slippage and maintain project integrity.",
+    "sentiment": "neutral",
+    "blockers": [
+      "Onsite workshop dates impacted",
+      "JDE field mapping pending for PO outbound & GR Inbound",
+      "OTK sample provision needed by July 10",
+      "PH name change required",
+      "eInvoice section repeating"
+    ],
+    "llm_used": true,
+    "llm_model": "qwen2.5:7b"
+  },
+  "data_quality": {
+    "columns_found": [
+      "at_risk",
+      "baseline_finish",
+      "baseline_start",
+      "comments",
+      "critical",
+      "end_date",
+      "level",
+      "not_applicable",
+      "on_hold",
+      "owner",
+      "pct_complete",
+      "phase_milestone",
+      "priority",
+      "start_date",
+      "status",
+      "status_comment",
+      "task_name",
+      "total_float",
+      "variance"
+    ],
+    "columns_missing": [],
+    "column_fill": {
+      "pct_complete": {
+        "filled": 331,
+        "total": 493
+      },
+      "start_date": {
+        "filled": 492,
+        "total": 493
+      },
+      "end_date": {
+        "filled": 492,
+        "total": 493
+      },
+      "baseline_finish": {
+        "filled": 272,
+        "total": 493
+      },
+      "variance_days": {
+        "filled": 272,
+        "total": 493
+      },
+      "phase_milestone": {
+        "filled": 10,
+        "total": 493
+      }
+    },
+    "n_tasks": 493,
+    "n_comments": 9
+  },
+  "generated_at": "2026-07-10T19:41:23"
+}

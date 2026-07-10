@@ -1,0 +1,12 @@
+# Core (all open-source)
+pandas>=2.0
+openpyxl>=3.1
+python-pptx>=0.6.23
+requests>=2.31
+streamlit>=1.30
+schedule>=1.2
+
+# The LLM runs locally via Ollama (https://ollama.com) — not a pip package.
+# Pull the model once:   ollama pull qwen2.5:7b
+# Fallback model:        ollama pull llama3.1:8b
+# The agent degrades gracefully to deterministic templates if Ollama is offline.
